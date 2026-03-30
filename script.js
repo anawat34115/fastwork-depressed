@@ -151,8 +151,8 @@ const resultMap = {
 
 // ใส่ URL ของ Google Apps Script Web App ตรง endpoint แล้วเปลี่ยน enabled เป็น true เมื่อต้องการบันทึกลงชีตจริง
 const sheetConfig = {
-  endpoint: "",
-  enabled: false,
+  endpoint: "https://script.google.com/macros/s/AKfycbz9VelH65u4xm17fdCz4AOkHmGvm8Q77X1KoGsjzki9rWyJ-GYz6cVJl8xEq16heRI1-w/exec",
+  enabled: true,
 };
 
 const state = {
