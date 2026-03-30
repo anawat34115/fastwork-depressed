@@ -149,9 +149,19 @@ const resultMap = {
   },
 };
 
+// ใส่ URL ของ Google Apps Script Web App ตรง endpoint แล้วเปลี่ยน enabled เป็น true เมื่อต้องการบันทึกลงชีตจริง
+const sheetConfig = {
+  endpoint: "",
+  enabled: false,
+};
+
 const state = {
   currentIndex: 0,
   answers: {},
+  submission: {
+    attempted: false,
+    status: "idle",
+  },
 };
 
 const elements = {
@@ -170,6 +180,7 @@ const elements = {
   resultTone: document.getElementById("result-tone"),
   resultHeadline: document.getElementById("result-headline"),
   resultScore: document.getElementById("result-score"),
+  sheetStatus: document.getElementById("sheet-status"),
   resultInterpretation: document.getElementById("result-interpretation"),
   resultSupportive: document.getElementById("result-supportive"),
   resultNextStep: document.getElementById("result-next-step"),
@@ -313,6 +324,72 @@ function classifyResult(totalScore) {
   return { key: "high", totalScore, urgent: false };
 }
 
+function buildSubmissionPayload(result) {
+  return {
+    submittedAt: new Date().toISOString(),
+    totalScore: result.totalScore,
+    riskLevel: result.key,
+    urgent: result.urgent ? "ใช่" : "ไม่ใช่",
+    answers: {
+      q1: state.answers[1] || "",
+      q2: state.answers[2] || "",
+      q3: state.answers[3] || "",
+      q4: state.answers[4] || "",
+      q5: state.answers[5] || "",
+      q6: state.answers[6] || "",
+      q7: state.answers[7] || "",
+      q8: state.answers[8] || "",
+      q9: state.answers[9] || "",
+      q10: state.answers[10] || "",
+      q11: state.answers[11] || "",
+      q12: state.answers[12] || "",
+      q13: state.answers[13] || "",
+      q14: state.answers[14] || "",
+      q15: state.answers[15] || "",
+    },
+  };
+}
+
+function updateSheetStatus(message, type) {
+  elements.sheetStatus.textContent = message;
+  elements.sheetStatus.className = `sheet-status${type ? ` ${type}` : ""}`;
+}
+
+async function submitToGoogleSheet(result) {
+  if (!sheetConfig.enabled || !sheetConfig.endpoint) {
+    updateSheetStatus("ยังไม่ได้เชื่อม Google Sheet สามารถใส่ URL ของ Google Apps Script ภายหลังได้", "");
+    return;
+  }
+
+  if (state.submission.attempted) {
+    return;
+  }
+
+  state.submission.attempted = true;
+  state.submission.status = "loading";
+  updateSheetStatus("กำลังบันทึกข้อมูลแบบสอบถามลง Google Sheet...", "");
+
+  try {
+    const response = await fetch(sheetConfig.endpoint, {
+      method: "POST",
+      headers: {
+        "Content-Type": "text/plain;charset=utf-8",
+      },
+      body: JSON.stringify(buildSubmissionPayload(result)),
+    });
+
+    if (!response.ok) {
+      throw new Error(`Request failed with status ${response.status}`);
+    }
+
+    state.submission.status = "success";
+    updateSheetStatus("บันทึกข้อมูลเรียบร้อยแล้ว ขอบคุณที่ช่วยตอบแบบสอบถาม", "success");
+  } catch (error) {
+    state.submission.status = "error";
+    updateSheetStatus("ยังบันทึกลง Google Sheet ไม่สำเร็จ กรุณาตรวจสอบ URL ของ Apps Script แล้วลองใหม่อีกครั้ง", "error");
+  }
+}
+
 function showResult() {
   const totalScore = calculateScore();
   const result = classifyResult(totalScore);
@@ -331,11 +408,16 @@ function showResult() {
   elements.summarySupport.textContent = state.answers[14] || "-";
   elements.summaryOpenText.textContent = state.answers[15] || "-";
   window.scrollTo({ top: 0, behavior: "smooth" });
+  submitToGoogleSheet(result);
 }
 
 function resetQuestionnaire() {
   state.currentIndex = 0;
   state.answers = {};
+  state.submission = {
+    attempted: false,
+    status: "idle",
+  };
   elements.resultSection.hidden = true;
   document.querySelector(".questionnaire-card").hidden = false;
   renderQuestion();

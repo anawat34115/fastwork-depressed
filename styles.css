@@ -540,6 +540,28 @@ h1 {
   font-weight: 700;
 }
 
+.sheet-status {
+  margin-bottom: 14px;
+  padding: 10px 14px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.sheet-status.success {
+  color: #2f7b63;
+  background: #f1fbf6;
+  border-color: #cde9dc;
+}
+
+.sheet-status.error {
+  color: #a54d4d;
+  background: #fff1f1;
+  border-color: #f0caca;
+}
+
 .result-kicker {
   margin-bottom: 10px;
   color: var(--muted);

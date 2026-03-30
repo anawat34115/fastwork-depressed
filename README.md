@@ -27,3 +27,9 @@
 - แก้คำถาม: ในตัวแปร `questions` ของ `script.js`
 - แก้ข้อความผลลัพธ์: ในตัวแปร `resultMap` ของ `script.js`
 - แก้ช่องทางช่วยเหลือ: ในส่วน `urgent-banner` ของ `index.html`
+
+## บันทึกลง Google Sheet
+
+- เว็บรองรับการส่งคำตอบลง Google Sheet หลังทำแบบสอบถามเสร็จ
+- ดูไฟล์ `google-apps-script/Code.gs` และ `google-apps-script/SETUP.md`
+- หลังได้ URL ของ Google Apps Script แล้ว ให้นำไปใส่ในตัวแปร `sheetConfig` ใน `script.js`
