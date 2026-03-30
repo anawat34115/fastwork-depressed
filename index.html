@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>แบบสอบถามสุขภาพใจสำหรับงานวิจัย ปวส</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg-orb orb-one" aria-hidden="true"></div>
+    <div class="bg-orb orb-two" aria-hidden="true"></div>
+    <div class="bg-orb orb-three" aria-hidden="true"></div>
+    <main class="page-shell">
+      <section class="hero-card">
+        <div class="hero-copy">
+          <p class="hero-label">Personal check-in</p>
+          <h1>แบบสอบถามสุขภาพใจ 15 ข้อ</h1>
+          <p class="hero-text">
+            เราอยากเข้าใจคุณมากขึ้นนะ แบบสอบถามนี้จะค่อย ๆ ถามทีละข้ออย่างอ่อนโยน
+            เพื่อช่วยสะท้อนความรู้สึกในช่วงนี้ และแสดงคำแนะนำเบื้องต้นหลังทำเสร็จ
+          </p>
+          <div class="hero-pills">
+            <span class="hero-pill">ตอบทีละข้อแบบคล้ายแบบทดสอบบุคลิกภาพ</span>
+            <span class="hero-pill">ออกแบบให้อ่านง่ายบนมือถือ</span>
+            <span class="hero-pill">มีส่วนช่วยเหลือทันทีเมื่อพบความเสี่ยง</span>
+          </div>
+          <div class="hero-notes">
+            <div class="note-box">
+              <h2>คำแนะนำการตอบ</h2>
+              <p>ข้อ 1-10 ให้เลือกระดับความถี่จาก 0 ถึง 3 ตามความรู้สึกจริงของคุณ</p>
+            </div>
+            <div class="note-box">
+              <h2>หมายเหตุ</h2>
+              <p>เครื่องมือนี้เป็นแบบคัดกรองเบื้องต้น ไม่ใช่การวินิจฉัยทางการแพทย์</p>
+            </div>
+          </div>
+        </div>
+        <aside class="hero-side">
+          <div class="info-chip">15 ข้อ</div>
+          <div class="info-card">
+            <span>รูปแบบ</span>
+            <strong>ตอบทีละข้อ</strong>
+          </div>
+          <div class="info-card">
+            <span>เหมาะสำหรับ</span>
+            <strong>งานวิจัย / งานนำเสนอ / นักศึกษา ปวส</strong>
+          </div>
+          <div class="info-card accent-card">
+            <span>โทนการใช้งาน</span>
+            <strong>นุ่มนวล ปลอดภัย และไม่ตัดสินผู้ตอบ</strong>
+          </div>
+        </aside>
+      </section>
+
+      <section class="questionnaire-card" aria-labelledby="question-title">
+        <div class="progress-area">
+          <div>
+            <p class="section-label" id="question-section">เริ่มต้นแบบสอบถาม</p>
+            <p class="question-counter" id="question-counter">ข้อ 1 จาก 15</p>
+          </div>
+          <div class="progress-bar" aria-hidden="true">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+
+        <div class="chat-panel">
+          <div class="chat-bubble assistant-bubble">
+            <span class="bubble-dot"></span>
+            <p id="assistant-message">เราอยากเข้าใจคุณมากขึ้นนะ ลองตอบคำถามข้อนี้ตามความรู้สึกจริงของคุณได้เลย</p>
+          </div>
+          <div class="chat-bubble question-bubble">
+            <p class="question-kicker">คำถามปัจจุบัน</p>
+            <h2 id="question-title">กำลังโหลดคำถาม...</h2>
+          </div>
+        </div>
+
+        <form id="question-form" novalidate>
+          <div id="answer-area" class="answer-area"></div>
+          <p id="validation-message" class="validation-message" hidden>กรุณาตอบคำถามข้อนี้ก่อนจึงจะไปต่อได้</p>
+
+          <div class="button-row">
+            <button type="button" id="prev-button" class="secondary-button">ย้อนกลับ</button>
+            <button type="submit" id="next-button" class="primary-button">ถัดไป</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="result-section" class="result-card" hidden>
+        <div id="urgent-banner" class="urgent-banner" hidden>
+          <h2>คุณไม่จำเป็นต้องรับมือเรื่องนี้เพียงลำพัง</h2>
+          <p>
+            หากตอนนี้คุณรู้สึกไม่ปลอดภัย หรือมีความคิดทำร้ายตัวเอง โปรดขอความช่วยเหลือทันที
+            การติดต่อคนที่ไว้ใจได้หรือหน่วยช่วยเหลือเป็นก้าวสำคัญมาก
+          </p>
+          <div class="support-grid">
+            <a class="support-link" href="tel:1323">สายด่วนสุขภาพจิต 1323</a>
+            <span class="support-link">โรงพยาบาลใกล้บ้าน</span>
+            <span class="support-link">บุคคลที่ไว้ใจได้</span>
+          </div>
+        </div>
+
+        <div id="result-tone" class="result-tone">
+          <p class="eyebrow">ผลการประเมินเบื้องต้น</p>
+          <p class="result-kicker">สรุปภาพรวมจากคำตอบของคุณ</p>
+          <h2 id="result-headline">กำลังประมวลผล...</h2>
+          <p id="result-score" class="score-pill">คะแนนรวม 0 / 30</p>
+          <p id="result-interpretation" class="result-text"></p>
+          <p id="result-supportive" class="result-text"></p>
+          <p id="result-next-step" class="result-text strong"></p>
+        </div>
+
+        <div class="context-card">
+          <h3>สิ่งที่คุณสะท้อนเพิ่มเติม</h3>
+          <p><strong>ความเครียดหลัก:</strong> <span id="summary-stress">-</span></p>
+          <p><strong>คนที่ขอความช่วยเหลือได้:</strong> <span id="summary-support">-</span></p>
+          <p><strong>เรื่องที่ทำให้หนักใจที่สุด:</strong></p>
+          <p id="summary-open-text" class="open-summary">-</p>
+        </div>
+
+        <div class="button-row result-actions">
+          <button type="button" id="restart-button" class="secondary-button">ทำแบบสอบถามอีกครั้ง</button>
+        </div>
+      </section>
+
+      <footer class="footer-note">
+        <p>เว็บไซต์นี้จัดทำขึ้นเพื่อใช้ประกอบงานวิจัยระดับ ปวส และการนำเสนอในชั้นเรียน</p>
+        <p>สามารถแก้ไขข้อความ ชื่อโครงการ หรือช่องทางช่วยเหลือเพิ่มเติมได้ในไฟล์โค้ดภายหลัง</p>
+      </footer>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
